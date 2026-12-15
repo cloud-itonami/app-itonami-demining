@@ -1,0 +1,184 @@
+import type {
+  ActionDefinition,
+  ActionMetadata,
+  ActionParam,
+  ActionReturnTypeForOptions,
+  ApplyActionOptions,
+  ApplyBatchActionOptions,
+} from '@osdk/client';
+import { $osdkMetadata } from '../../OntologyMetadata.js';
+
+export namespace issueLandRelease {
+  // Represents the definition of the parameters for the action
+  export type ParamsDefinition = {
+    approvedBy: {
+      displayName: 'ApprovedBy';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    areaReleasedHectares: {
+      displayName: 'AreaReleasedHectares';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    decisionDate: {
+      displayName: 'DecisionDate';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    egressPermitted: {
+      displayName: 'EgressPermitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    executionMode: {
+      displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    releaseId: {
+      displayName: 'ReleaseId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    releaseMethod: {
+      displayName: 'ReleaseMethod';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    validationDigest: {
+      displayName: 'ValidationDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+  };
+
+  /**
+   * Records a formal land release decision following clearance completion under IMAS 07.11.
+   */
+  export interface Params {
+    readonly approvedBy?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly areaReleasedHectares: ActionParam.PrimitiveType<'double'>;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly decisionDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly releaseId: ActionParam.PrimitiveType<'string'>;
+
+    readonly releaseMethod?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+  }
+
+  // Represents a fqn of the action
+  export interface Signatures {
+    /**
+     * Records a formal land release decision following clearance completion under IMAS 07.11.
+     */
+    applyAction<OP extends ApplyActionOptions>(
+      args: issueLandRelease.Params,
+      options?: OP,
+    ): Promise<ActionReturnTypeForOptions<OP>>;
+
+    batchApplyAction<OP extends ApplyBatchActionOptions>(
+      args: ReadonlyArray<issueLandRelease.Params>,
+      options?: OP,
+    ): Promise<ActionReturnTypeForOptions<OP>>;
+  }
+}
+
+/**
+ * Records a formal land release decision following clearance completion under IMAS 07.11.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [approvedBy]
+ * @param {ActionParam.PrimitiveType<"double">} areaReleasedHectares
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} decisionDate
+ * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} releaseId
+ * @param {ActionParam.PrimitiveType<"string">} [releaseMethod]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ */
+export interface issueLandRelease extends ActionDefinition<issueLandRelease.Signatures> {
+  __DefinitionMetadata?: {
+    apiName: 'issueLandRelease';
+    description: 'Records a formal land release decision following clearance completion under IMAS 07.11.';
+    displayName: 'Issue Land Release';
+    modifiedEntities: {
+      LandReleaseRecord: {
+        created: true;
+        modified: false;
+      };
+    };
+    parameters: issueLandRelease.ParamsDefinition;
+    rid: 'ri.action.issue-land-release';
+    status: 'ACTIVE';
+    type: 'action';
+    unsanitizedApiName: 'issue-land-release';
+
+    signatures: issueLandRelease.Signatures;
+  };
+  apiName: 'issueLandRelease';
+  type: 'action';
+  unsanitizedApiName: 'issue-land-release';
+  osdkMetadata: typeof $osdkMetadata;
+}
+
+export const issueLandRelease: issueLandRelease = {
+  apiName: 'issueLandRelease',
+  type: 'action',
+  unsanitizedApiName: 'issue-land-release',
+  osdkMetadata: $osdkMetadata,
+};
