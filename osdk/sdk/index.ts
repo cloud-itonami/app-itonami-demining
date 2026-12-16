@@ -15,7 +15,9 @@ export {
   ClearanceTeam,
   EoreCampaign,
   EquipmentInventory,
+  RepositoryAnchor,
   LandReleaseRecord,
+  SekaiShushuDomain,
   SurveyArea,
   VictimAssistanceReferral,
 } from './ontology/objects.js';

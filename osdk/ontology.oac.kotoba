@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-demining")
   (:iri-base "https://itonami.cloud/ns/demining-hma#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :demining-hma/SurveyArea
     (:extends [:kotoba/Resource])
-    (:implements [:demining-hma/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :demining-hma/entityId)
-    (:required [:demining-hma/entityId :demining-hma/areaCode :demining-hma/regionName :demining-hma/totalAreaHectares :demining-hma/surveyStatus :demining-hma/lastUpdated])
-    (:invariant "A SurveyArea must not be linked to any action targeting weaponization or offensive operations.")
-    (:meaning "Ensures survey areas conform to IMAS 08.10/08.20 boundaries and prohibits offensive EOD activities."))
+    (:required [:demining-hma/entityId :demining-hma/areaCode :demining-hma/totalAreaHectares :demining-hma/surveyPhase :demining-hma/hazardLevel :demining-hma/lastSurveyDate :demining-hma/isActive])
+    (:invariant "surveyPhase must not equal 'TS' unless at least one NTS activity record exists for the area.")
+    (:meaning "Enforces that a survey area cannot transition to TS phase without completing NTS documentation."))
 
   (class :demining-hma/ClearanceTeam
     (:extends [:kotoba/Resource])
-    (:implements [:demining-hma/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :demining-hma/entityId)
-    (:required [:demining-hma/entityId :demining-hma/teamId :demining-hma/teamName :demining-hma/methodType :demining-hma/personnelCount :demining-hma/isActive])
-    (:invariant "A ClearanceTeam must have personnelCount > 0 and isActive = true before producing LandReleaseRecords.")
-    (:meaning "Validates that clearance teams operate under authorized humanitarian mandate per the Ottawa Convention."))
+    (:required [:demining-hma/entityId :demining-hma/teamName :demining-hma/teamSize :demining-hma/clearanceMethod :demining-hma/deploymentDate :demining-hma/isDeployed])
+    (:invariant "isDeployed must be true before any surveyAreaAssignedToTeam link is created.")
+    (:meaning "Ensures only teams with verified deployment records can be linked to active survey areas."))
 
   (class :demining-hma/LandReleaseRecord
     (:extends [:kotoba/Resource])
-    (:implements [:demining-hma/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :demining-hma/entityId)
-    (:required [:demining-hma/entityId :demining-hma/releaseId :demining-hma/decisionDate :demining-hma/areaReleasedHectares :demining-hma/releaseMethod :demining-hma/approvedBy])
-    (:invariant "A LandReleaseRecord must have approvedBy set and decisionDate before any downstream victim assistance referral is created.")
-    (:meaning "Guarantees land release decisions are traceable, approved, and non-reversible under IMAS 07.11."))
+    (:required [:demining-hma/entityId :demining-hma/releaseDecisionCode :demining-hma/releasedAreaHectares :demining-hma/decisionDate :demining-hma/isFinalized])
+    (:invariant "Once isFinalized is true, no property mutation is permitted on the LandReleaseRecord.")
+    (:meaning "Guarantees that a finalized land release decision cannot be modified or reversed."))
 
   (class :demining-hma/EoreCampaign
     (:extends [:kotoba/Resource])
-    (:implements [:demining-hma/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :demining-hma/entityId)
-    (:required [:demining-hma/entityId :demining-hma/campaignId :demining-hma/campaignName :demining-hma/targetPopulationEstimate :demining-hma/startDate :demining-hma/endDate])
-    (:invariant "An EoreCampaign must target civilian populations and must not contain content promoting explosive ordnance deployment.")
-    (:meaning "Constrains EORE campaigns to risk education only, excluding any instruction on offensive mine use."))
+    (:required [:demining-hma/entityId :demining-hma/campaignName :demining-hma/targetPopulationEstimate :demining-hma/startDate :demining-hma/endDate :demining-hma/isOngoing])
+    (:invariant "endDate must be after startDate, and isOngoing must be false once endDate has passed.")
+    (:meaning "Validates that campaign dates are coherent and the campaign does not extend beyond its declared end date."))
 
   (class :demining-hma/VictimAssistanceReferral
     (:extends [:kotoba/Resource])
-    (:implements [:demining-hma/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :demining-hma/entityId)
-    (:required [:demining-hma/entityId :demining-hma/referralId :demining-hma/referralDate :demining-hma/injuryType :demining-hma/referralStatus :demining-hma/supportType])
-    (:invariant "A VictimAssistanceReferral must originate from a LandReleaseRecord and cannot be created without a valid source link.")
-    (:meaning "Maintains an auditable referral chain from land release through victim assistance closure."))
+    (:required [:demining-hma/entityId :demining-hma/referralCode :demining-hma/injuryType :demining-hma/referralDate :demining-hma/serviceStatus :demining-hma/isResolved])
+    (:invariant "isServiceable must be true for any EquipmentInventory linked via equipmentAssignedToTeam to a deployed ClearanceTeam.")
+    (:meaning "Prevents assignment of non-serviceable equipment to active clearance teams."))
 
   (class :demining-hma/EquipmentInventory
     (:extends [:kotoba/Resource])
-    (:implements [:demining-hma/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :demining-hma/entityId)
-    (:required [:demining-hma/entityId :demining-hma/inventoryId :demining-hma/equipmentType :demining-hma/quantity :demining-hma/operationalStatus :demining-hma/lastInspection])
+    (:required [:demining-hma/entityId :demining-hma/equipmentType :demining-hma/serialNumber :demining-hma/operationalStatus :demining-hma/lastInspectionDate :demining-hma/isServiceable])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An inventory record for detectors, PPE, mine detection dogs, or mechanical clearance equipment."))
+    (:meaning "An inventory record tracking demining equipment such as detectors, PPE, MDDs, and flails."))
 
-  (relation :demining-hma/surveyAreaHasClearanceTeam
+  (relation :demining-hma/surveyAreaAssignedToTeam
     (:from :demining-hma/SurveyArea)
     (:to :demining-hma/ClearanceTeam)
     (:foreign-key :demining-hma/entityId))
 
-  (relation :demining-hma/clearanceTeamProducesLandRelease
-    (:from :demining-hma/ClearanceTeam)
-    (:to :demining-hma/LandReleaseRecord)
+  (relation :demining-hma/landReleaseFromSurveyArea
+    (:from :demining-hma/LandReleaseRecord)
+    (:to :demining-hma/SurveyArea)
     (:foreign-key :demining-hma/entityId))
 
-  (relation :demining-hma/surveyAreaInformsEoreCampaign
-    (:from :demining-hma/SurveyArea)
+  (relation :demining-hma/eoreCampaignCoversSurveyArea
+    (:from :demining-hma/EoreCampaign)
+    (:to :demining-hma/SurveyArea)
+    (:foreign-key :demining-hma/entityId))
+
+  (relation :demining-hma/victimReferralLinkedToCampaign
+    (:from :demining-hma/VictimAssistanceReferral)
     (:to :demining-hma/EoreCampaign)
     (:foreign-key :demining-hma/entityId))
 
-  (relation :demining-hma/landReleaseTriggersVictimAssistance
-    (:from :demining-hma/LandReleaseRecord)
-    (:to :demining-hma/VictimAssistanceReferral)
+  (relation :demining-hma/equipmentAssignedToTeam
+    (:from :demining-hma/EquipmentInventory)
+    (:to :demining-hma/ClearanceTeam)
     (:foreign-key :demining-hma/entityId))
 
-  (relation :demining-hma/clearanceTeamUsesEquipment
-    (:from :demining-hma/ClearanceTeam)
-    (:to :demining-hma/EquipmentInventory)
-    (:foreign-key :demining-hma/entityId))
+  (cross-relation :demining-hma/deminingHmaToRepositoryAnchor
+    (:from :demining-hma/SurveyArea)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :demining-hma/repositoryAnchorId))
+
+  (cross-relation :demining-hma/deminingHmaToCanonicalParent
+    (:from :demining-hma/SurveyArea)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :demining-hma/canonicalTargetId))
 
   (action :demining-hma/initiate-survey-area
     (:target :demining-hma/SurveyArea)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new survey area record and sets status to pending for NTS or TS assessment."))
+    (:meaning "Creates a new survey area record and sets its initial survey phase to NTS."))
 
   (action :demining-hma/deploy-clearance-team
     (:target :demining-hma/ClearanceTeam)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new clearance team and assigns it to a survey area for operational deployment."))
+    (:meaning "Marks a clearance team as deployed and records the deployment date."))
 
   (action :demining-hma/issue-land-release
     (:target :demining-hma/LandReleaseRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records a formal land release decision following clearance completion under IMAS 07.11."))
+    (:meaning "Creates a land release decision record linking a survey area to a formal release outcome."))
 
   (action :demining-hma/launch-eore-campaign
     (:target :demining-hma/EoreCampaign)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new EORE campaign record linked to a survey area for risk education delivery."))
+    (:meaning "Initiates a new EORE campaign with start date, target population, and associated survey areas."))
 
   (action :demining-hma/register-victim-referral
     (:target :demining-hma/VictimAssistanceReferral)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Logs a new victim assistance referral for an individual affected by explosive ordnance."))
+    (:meaning "Registers a new victim assistance referral with injury type and initial service status."))
 
   (action :demining-hma/update-equipment-status
     (:target :demining-hma/EquipmentInventory)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates the operational status of a detector, PPE, MDD, or mechanical equipment record."))
+    (:meaning "Updates the operational status and inspection date of a piece of demining equipment."))
 
 )

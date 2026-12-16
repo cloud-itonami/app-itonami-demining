@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ClearanceTeam } from './ClearanceTeam.js';
-import type { VictimAssistanceReferral } from './VictimAssistanceReferral.js';
+import type { SurveyArea } from './SurveyArea.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +17,32 @@ import type {
 
 export namespace LandReleaseRecord {
   export type PropertyKeys =
-    | 'approvedBy'
-    | 'areaReleasedHectares'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'decisionDate'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'releaseId'
-    | 'releaseMethod'
+    | 'isFinalized'
+    | 'ontologyVerificationState'
+    | 'releasedAreaHectares'
+    | 'releaseDecisionCode'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly clearanceTeam: $SingleLinkAccessor<ClearanceTeam>;
-    readonly victimAssistanceReferrals: VictimAssistanceReferral.ObjectSet;
+    readonly releaseRecords: SurveyArea.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovedBy'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvedBy: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AreaReleasedHectares'
-     */
-    readonly areaReleasedHectares: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +82,33 @@ export namespace LandReleaseRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ReleaseId'
+     *   display name: 'IsFinalized'
      */
-    readonly releaseId: $PropType['string'] | undefined;
+    readonly isFinalized: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReleaseMethod'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly releaseMethod: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReleasedAreaHectares'
+     */
+    readonly releasedAreaHectares: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReleaseDecisionCode'
+     */
+    readonly releaseDecisionCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +151,7 @@ export interface LandReleaseRecord extends $ObjectTypeDefinition {
     strictProps: LandReleaseRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LandReleaseRecord';
-    description: 'A formal decision record documenting land release under IMAS 07.11, including area cleared, destroyed, or released.';
+    description: 'A formal decision record documenting the release of an area from suspected explosive hazard under IMAS 07.11.';
     displayName: 'Land Release Record';
     icon: {
       type: 'blueprint';
@@ -148,14 +160,13 @@ export interface LandReleaseRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      clearanceTeam: $ObjectMetadata.Link<ClearanceTeam, false>;
-      victimAssistanceReferrals: $ObjectMetadata.Link<VictimAssistanceReferral, true>;
+      releaseRecords: $ObjectMetadata.Link<SurveyArea, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +175,9 @@ export interface LandReleaseRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovedBy'
+       *   display name: 'CanonicalTargetId'
        */
-      approvedBy: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AreaReleasedHectares'
-       */
-      areaReleasedHectares: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +217,33 @@ export interface LandReleaseRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReleaseId'
+       *   display name: 'IsFinalized'
        */
-      releaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      isFinalized: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReleaseMethod'
+       *   display name: 'OntologyVerificationState'
        */
-      releaseMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReleasedAreaHectares'
+       */
+      releasedAreaHectares: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReleaseDecisionCode'
+       */
+      releaseDecisionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

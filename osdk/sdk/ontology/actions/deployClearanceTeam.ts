@@ -11,10 +11,28 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deployClearanceTeam {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    clearanceMethod: {
+      displayName: 'ClearanceMethod';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    deploymentDate: {
+      displayName: 'DeploymentDate';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -41,28 +59,22 @@ export namespace deployClearanceTeam {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isDeployed: {
+      displayName: 'IsDeployed';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    methodType: {
-      displayName: 'MethodType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    personnelCount: {
-      displayName: 'PersonnelCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    teamId: {
-      displayName: 'TeamId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     teamName: {
@@ -70,6 +82,12 @@ export namespace deployClearanceTeam {
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    teamSize: {
+      displayName: 'TeamSize';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +104,16 @@ export namespace deployClearanceTeam {
   };
 
   /**
-   * Registers a new clearance team and assigns it to a survey area for operational deployment.
+   * Marks a clearance team as deployed and records the deployment date.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly clearanceMethod: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly deploymentDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,15 +123,15 @@ export namespace deployClearanceTeam {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDeployed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly methodType: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly personnelCount?: ActionParam.PrimitiveType<'integer'> | null;
-
-    readonly teamId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly teamName: ActionParam.PrimitiveType<'string'>;
+
+    readonly teamSize: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace deployClearanceTeam {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new clearance team and assigns it to a survey area for operational deployment.
+     * Marks a clearance team as deployed and records the deployment date.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deployClearanceTeam.Params,
@@ -132,29 +156,32 @@ export namespace deployClearanceTeam {
 }
 
 /**
- * Registers a new clearance team and assigns it to a survey area for operational deployment.
+ * Marks a clearance team as deployed and records the deployment date.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} clearanceMethod
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [deploymentDate]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} methodType
- * @param {ActionParam.PrimitiveType<"integer">} [personnelCount]
- * @param {ActionParam.PrimitiveType<"string">} teamId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDeployed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} teamName
+ * @param {ActionParam.PrimitiveType<"integer">} teamSize
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deployClearanceTeam extends ActionDefinition<deployClearanceTeam.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deployClearanceTeam';
-    description: 'Registers a new clearance team and assigns it to a survey area for operational deployment.';
+    description: 'Marks a clearance team as deployed and records the deployment date.';
     displayName: 'Deploy Clearance Team';
     modifiedEntities: {
       ClearanceTeam: {

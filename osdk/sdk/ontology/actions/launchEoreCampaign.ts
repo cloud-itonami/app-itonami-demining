@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace launchEoreCampaign {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    campaignId: {
-      displayName: 'CampaignId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     campaignName: {
       displayName: 'CampaignName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -59,10 +59,28 @@ export namespace launchEoreCampaign {
       nullable: false;
       type: 'string';
     };
+    isOngoing: {
+      displayName: 'IsOngoing';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     startDate: {
       displayName: 'StartDate';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     targetPopulationEstimate: {
@@ -86,12 +104,12 @@ export namespace launchEoreCampaign {
   };
 
   /**
-   * Creates a new EORE campaign record linked to a survey area for risk education delivery.
+   * Initiates a new EORE campaign with start date, target population, and associated survey areas.
    */
   export interface Params {
-    readonly campaignId: ActionParam.PrimitiveType<'string'>;
-
     readonly campaignName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,7 +123,13 @@ export namespace launchEoreCampaign {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly startDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isOngoing?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly startDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly targetPopulationEstimate: ActionParam.PrimitiveType<'integer'>;
 
@@ -117,7 +141,7 @@ export namespace launchEoreCampaign {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new EORE campaign record linked to a survey area for risk education delivery.
+     * Initiates a new EORE campaign with start date, target population, and associated survey areas.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: launchEoreCampaign.Params,
@@ -132,21 +156,24 @@ export namespace launchEoreCampaign {
 }
 
 /**
- * Creates a new EORE campaign record linked to a survey area for risk education delivery.
+ * Initiates a new EORE campaign with start date, target population, and associated survey areas.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} campaignId
  * @param {ActionParam.PrimitiveType<"string">} campaignName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"timestamp">} [endDate]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [startDate]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isOngoing]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} startDate
  * @param {ActionParam.PrimitiveType<"integer">} targetPopulationEstimate
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace launchEoreCampaign {
 export interface launchEoreCampaign extends ActionDefinition<launchEoreCampaign.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'launchEoreCampaign';
-    description: 'Creates a new EORE campaign record linked to a survey area for risk education delivery.';
+    description: 'Initiates a new EORE campaign with start date, target population, and associated survey areas.';
     displayName: 'Launch EORE Campaign';
     modifiedEntities: {
       EoreCampaign: {

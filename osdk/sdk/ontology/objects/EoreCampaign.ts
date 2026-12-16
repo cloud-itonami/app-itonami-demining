@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SurveyArea } from './SurveyArea.js';
+import type { VictimAssistanceReferral } from './VictimAssistanceReferral.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +18,40 @@ import type {
 
 export namespace EoreCampaign {
   export type PropertyKeys =
-    | 'campaignId'
     | 'campaignName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'endDate'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isOngoing'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'startDate'
     | 'targetPopulationEstimate'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly surveyArea: $SingleLinkAccessor<SurveyArea>;
+    readonly coveredAreas: SurveyArea.ObjectSet;
+    readonly originatingCampaign: $SingleLinkAccessor<VictimAssistanceReferral>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CampaignId'
-     */
-    readonly campaignId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'CampaignName'
      */
     readonly campaignName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,6 +88,24 @@ export namespace EoreCampaign {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsOngoing'
+     */
+    readonly isOngoing: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +160,7 @@ export interface EoreCampaign extends $ObjectTypeDefinition {
     strictProps: EoreCampaign.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EoreCampaign';
-    description: 'An Explosive Ordnance Risk Education campaign under IMAS 12.10 targeting at-risk communities.';
+    description: 'An Explosive Ordnance Risk Education campaign targeting communities in hazard-affected areas under IMAS 12.10.';
     displayName: 'EORE Campaign';
     icon: {
       type: 'blueprint';
@@ -146,13 +169,14 @@ export interface EoreCampaign extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      surveyArea: $ObjectMetadata.Link<SurveyArea, false>;
+      coveredAreas: $ObjectMetadata.Link<SurveyArea, true>;
+      originatingCampaign: $ObjectMetadata.Link<VictimAssistanceReferral, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +185,15 @@ export interface EoreCampaign extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CampaignId'
-       */
-      campaignId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'CampaignName'
        */
       campaignName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,6 +230,24 @@ export interface EoreCampaign extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsOngoing'
+       */
+      isOngoing: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

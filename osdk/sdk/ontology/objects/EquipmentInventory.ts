@@ -17,24 +17,33 @@ import type {
 
 export namespace EquipmentInventory {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'equipmentType'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inventoryId'
-    | 'lastInspection'
+    | 'isServiceable'
+    | 'lastInspectionDate'
+    | 'ontologyVerificationState'
     | 'operationalStatus'
-    | 'quantity'
+    | 'repositoryAnchorId'
+    | 'serialNumber'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly clearanceTeam: $SingleLinkAccessor<ClearanceTeam>;
+    readonly assignedEquipment: ClearanceTeam.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,15 +83,21 @@ export namespace EquipmentInventory {
     /**
      *   property status: active
      *
-     *   display name: 'InventoryId'
+     *   display name: 'IsServiceable'
      */
-    readonly inventoryId: $PropType['string'] | undefined;
+    readonly isServiceable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspection'
+     *   display name: 'LastInspectionDate'
      */
-    readonly lastInspection: $PropType['timestamp'] | undefined;
+    readonly lastInspectionDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +107,15 @@ export namespace EquipmentInventory {
     /**
      *   property status: active
      *
-     *   display name: 'Quantity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly quantity: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SerialNumber'
+     */
+    readonly serialNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface EquipmentInventory extends $ObjectTypeDefinition {
     strictProps: EquipmentInventory.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EquipmentInventory';
-    description: 'An inventory record for detectors, PPE, mine detection dogs, or mechanical clearance equipment.';
+    description: 'An inventory record tracking demining equipment such as detectors, PPE, MDDs, and flails.';
     displayName: 'Equipment Inventory';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface EquipmentInventory extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      clearanceTeam: $ObjectMetadata.Link<ClearanceTeam, false>;
+      assignedEquipment: $ObjectMetadata.Link<ClearanceTeam, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +224,21 @@ export interface EquipmentInventory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InventoryId'
+       *   display name: 'IsServiceable'
        */
-      inventoryId: $PropertyDef<'string', 'nullable', 'single'>;
+      isServiceable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspection'
+       *   display name: 'LastInspectionDate'
        */
-      lastInspection: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastInspectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +248,15 @@ export interface EquipmentInventory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Quantity'
+       *   display name: 'RepositoryAnchorId'
        */
-      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SerialNumber'
+       */
+      serialNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

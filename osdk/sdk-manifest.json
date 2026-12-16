@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-demining-v1",
   "ontologyApiName": "cloudItonamiAppItonamiDemining",
-  "ontologySha256": "b17563e8e0b40156839c29660b5b8adf515ed56931f1744a5b395cec902811cc",
-  "ontologyMetadataSha256": "eb9cf6c25ad8e201716807ce4fdf7ff3e12cf41167fe880f0f8f4efc9ac465f8",
-  "sdkTreeSha256": "df9f6d24af4fc1d102d6dfd99d81e0a950344bf307f6dd27796712298ee1e18b",
-  "fileCount": 20,
+  "ontologySha256": "f16c047f7f7852366e75861ec013e5be426abe0f832a1491a440e384e3824b96",
+  "ontologyMetadataSha256": "d35a2b198bccc4113eae021781791171d863876d249989c509b64a44c53dd33b",
+  "sdkTreeSha256": "73a3e3a4dc4ad673453e63ce4460c01e5125d28c3d035e9f168bfbcd77c3d075",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "e17f2b8695e130e972816786a8a7d8ad259741257a11cae79732ad5bbe363677"
+      "sha256": "76ebfa92801ecf3be7a5f74953e499318e5f35e7490d2a9c44c3e90c1cc8bf23"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,27 +20,27 @@
     },
     {
       "path": "sdk/ontology/actions/deployClearanceTeam.ts",
-      "sha256": "9d25728d7d6dc8718417485d5485d449f73f2b2b1e6f06a4db6e1ac0eee47949"
+      "sha256": "2084026e9fe3ad4ce232436b0b2466585ac7f7f67edaed3e220a8bd0dddfbbd3"
     },
     {
       "path": "sdk/ontology/actions/initiateSurveyArea.ts",
-      "sha256": "eb492815e2047fc8b38d625aa64546889f30a8d8cd32d2dd16fe570540030e05"
+      "sha256": "d5434692e452bedcebd623d7a505c53bf33e6b2c274bdc500aa10f56fe0f1a1e"
     },
     {
       "path": "sdk/ontology/actions/issueLandRelease.ts",
-      "sha256": "4723a17bbf35ea4ab06867c987d916fa352a2b7aad31cf1767c7fba341fd2baf"
+      "sha256": "c10fdb00010993eb0643077bd495fc985d48ab736c20fc7759d193202f91e38a"
     },
     {
       "path": "sdk/ontology/actions/launchEoreCampaign.ts",
-      "sha256": "5b7ea211a5254f67378628adfa4ff4d7ca5864e2e1246d1c2b87c748ee258350"
+      "sha256": "bc658318a2c001e24c47304808c91a3f6b7f9309c6bbb44c14a3289344118678"
     },
     {
       "path": "sdk/ontology/actions/registerVictimReferral.ts",
-      "sha256": "dd7afc697ec27d50c38a0815dd46338cfd768417356cb3698ddf1538761f20c3"
+      "sha256": "e575f4ce71cd7604fe67f60ddcd4310a74a790185b19aaeefafe1ed4aed5b477"
     },
     {
       "path": "sdk/ontology/actions/updateEquipmentStatus.ts",
-      "sha256": "0ee0146859e2b139f09fbe962450039f83b2adc401348c918efce458a0454041"
+      "sha256": "e222afd3a4d1b01ad1b3ba6ac453e3153fdd3b522bc508719be25218fae36cca"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +52,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "a264349f9bcaa78c9e617bbaa137a8830b8b4a91f1f14c83ae2cad65971deb8e"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "a6a4da2edf2e4f8ee9d0e59c39405a769f24d4d6eb9f753c015c66af12428c4c"
+      "sha256": "8f659f932e71a8ea3809664a18536ea9ecb3806ae3438f049eeed19382745a47"
     },
     {
       "path": "sdk/ontology/objects/ClearanceTeam.ts",
-      "sha256": "f23c592e31388a8dd108e0a92e3f03e8f43c1d29ec69547916c1a5d47b85d7ec"
+      "sha256": "ad5cb426de929cba8a0e86cc94ce98e3cdb5f3f7778a449f952a649dcc7855a7"
     },
     {
       "path": "sdk/ontology/objects/EoreCampaign.ts",
-      "sha256": "fc8a735f9bb55f14ce7d8dec5a2f3c696e69b61be82e987d0c92d1c7a6879b14"
+      "sha256": "9ace7b8e792d046b9d863a9bae3bfbbd2c513503c99506376594a7a85d855618"
     },
     {
       "path": "sdk/ontology/objects/EquipmentInventory.ts",
-      "sha256": "6c05b60bc673f5a742f00990283e2d6e313df3f0c1b1c03155966b8882490a7b"
+      "sha256": "2d3c744869c2906b50747542228c3db3767d665261db41098a7082f1c5fd9fc5"
     },
     {
       "path": "sdk/ontology/objects/LandReleaseRecord.ts",
-      "sha256": "16cc016231fcbcfec36f17031357cad3eff3ca1d4f029231a9af56af2481335f"
+      "sha256": "dcd04b243f3edad515b668f16da5ab9ce593b77e3e62b537ed286e91e26328eb"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "871273f0c1d614945fd37d5af095b1fefbebc95f6c3d5c7ab79f772fc5dcf1e6"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "1d12584355565fc2dccfc9f0134458b6976ed54d6810d946c67e4f00112bd609"
     },
     {
       "path": "sdk/ontology/objects/SurveyArea.ts",
-      "sha256": "21a4c4c3efb19287c0db71b3b0c72b44a5735ba0cfdf8c7dab196c4baa08c67b"
+      "sha256": "ca8d7267379c1d6f9b32deaed5c1de06a846e8b95cdbd9ded9b4585550e7ec2d"
     },
     {
       "path": "sdk/ontology/objects/VictimAssistanceReferral.ts",
-      "sha256": "95d1899a3d0896d35e087921151829df4e016e9b617380a707dfdb6c16cfafd1"
+      "sha256": "1aae9365b2e04fd64a9129c6d6b6494d431056554d583bdec105e7fa24242c29"
     },
     {
       "path": "sdk/ontology/queries.ts",
