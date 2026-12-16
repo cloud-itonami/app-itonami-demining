@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SurveyArea } from './SurveyArea.js';
-import type { LandReleaseRecord } from './LandReleaseRecord.js';
 import type { EquipmentInventory } from './EquipmentInventory.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,32 +18,52 @@ import type {
 
 export namespace ClearanceTeam {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'clearanceMethod'
     | 'createdAt'
+    | 'deploymentDate'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'methodType'
-    | 'personnelCount'
-    | 'teamId'
+    | 'isDeployed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'teamName'
+    | 'teamSize'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly equipmentRecords: EquipmentInventory.ObjectSet;
-    readonly landReleaseRecords: LandReleaseRecord.ObjectSet;
-    readonly surveyArea: $SingleLinkAccessor<SurveyArea>;
+    readonly operatingTeam: $SingleLinkAccessor<EquipmentInventory>;
+    readonly surveyAreas: $SingleLinkAccessor<SurveyArea>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClearanceMethod'
+     */
+    readonly clearanceMethod: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeploymentDate'
+     */
+    readonly deploymentDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -72,33 +91,33 @@ export namespace ClearanceTeam {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsDeployed'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isDeployed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MethodType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly methodType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PersonnelCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly personnelCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TeamId'
-     */
-    readonly teamId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'TeamName'
      */
     readonly teamName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TeamSize'
+     */
+    readonly teamSize: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +160,7 @@ export interface ClearanceTeam extends $ObjectTypeDefinition {
     strictProps: ClearanceTeam.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ClearanceTeam';
-    description: 'A deployed team of personnel conducting manual, dog, or mechanical clearance under IMAS 09.10.';
+    description: 'A deployed team of personnel authorized to conduct manual, dog, or mechanical clearance under IMAS 09.10.';
     displayName: 'Clearance Team';
     icon: {
       type: 'blueprint';
@@ -150,15 +169,14 @@ export interface ClearanceTeam extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      equipmentRecords: $ObjectMetadata.Link<EquipmentInventory, true>;
-      landReleaseRecords: $ObjectMetadata.Link<LandReleaseRecord, true>;
-      surveyArea: $ObjectMetadata.Link<SurveyArea, false>;
+      operatingTeam: $ObjectMetadata.Link<EquipmentInventory, false>;
+      surveyAreas: $ObjectMetadata.Link<SurveyArea, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +185,27 @@ export interface ClearanceTeam extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClearanceMethod'
+       */
+      clearanceMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeploymentDate'
+       */
+      deploymentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,33 +233,33 @@ export interface ClearanceTeam extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsDeployed'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDeployed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MethodType'
+       *   display name: 'OntologyVerificationState'
        */
-      methodType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PersonnelCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      personnelCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TeamId'
-       */
-      teamId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'TeamName'
        */
       teamName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TeamSize'
+       */
+      teamSize: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

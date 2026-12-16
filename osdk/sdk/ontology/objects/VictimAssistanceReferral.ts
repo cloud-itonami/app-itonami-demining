@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LandReleaseRecord } from './LandReleaseRecord.js';
+import type { EoreCampaign } from './EoreCampaign.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,33 @@ import type {
 
 export namespace VictimAssistanceReferral {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'injuryType'
+    | 'isResolved'
+    | 'ontologyVerificationState'
+    | 'referralCode'
     | 'referralDate'
-    | 'referralId'
-    | 'referralStatus'
-    | 'supportType'
+    | 'repositoryAnchorId'
+    | 'serviceStatus'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly landReleaseRecord: $SingleLinkAccessor<LandReleaseRecord>;
+    readonly relatedReferrals: EoreCampaign.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +83,39 @@ export namespace VictimAssistanceReferral {
     /**
      *   property status: active
      *
+     *   display name: 'IsResolved'
+     */
+    readonly isResolved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReferralCode'
+     */
+    readonly referralCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ReferralDate'
      */
     readonly referralDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReferralId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly referralId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReferralStatus'
+     *   display name: 'ServiceStatus'
      */
-    readonly referralStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SupportType'
-     */
-    readonly supportType: $PropType['string'] | undefined;
+    readonly serviceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface VictimAssistanceReferral extends $ObjectTypeDefinition {
     strictProps: VictimAssistanceReferral.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VictimAssistanceReferral';
-    description: 'A referral record for an individual affected by explosive ordnance, linking to medical, rehabilitation, or socio-economic support.';
+    description: 'A referral record for an individual affected by explosive ordnance, routed to medical, psychosocial, or rehabilitation services.';
     displayName: 'Victim Assistance Referral';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface VictimAssistanceReferral extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      landReleaseRecord: $ObjectMetadata.Link<LandReleaseRecord, false>;
+      relatedReferrals: $ObjectMetadata.Link<EoreCampaign, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +224,39 @@ export interface VictimAssistanceReferral extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsResolved'
+       */
+      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReferralCode'
+       */
+      referralCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ReferralDate'
        */
       referralDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReferralId'
+       *   display name: 'RepositoryAnchorId'
        */
-      referralId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReferralStatus'
+       *   display name: 'ServiceStatus'
        */
-      referralStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SupportType'
-       */
-      supportType: $PropertyDef<'string', 'nullable', 'single'>;
+      serviceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

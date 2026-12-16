@@ -2,7 +2,7 @@
   "actionTypes": {
     "deploy-clearance-team": {
       "apiName": "deploy-clearance-team",
-      "description": "Registers a new clearance team and assigns it to a survey area for operational deployment.",
+      "description": "Marks a clearance team as deployed and records the deployment date.",
       "displayName": "Deploy Clearance Team",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "clearanceMethod": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ClearanceMethod",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -18,6 +36,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "deploymentDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeploymentDate",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -100,40 +127,31 @@
             }
           }
         },
-        "isActive": {
+        "isDeployed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsDeployed",
           "required": false,
           "typeClasses": []
         },
-        "methodType": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MethodType",
-          "required": true,
-          "typeClasses": []
-        },
-        "personnelCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PersonnelCount",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "teamId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TeamId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "teamName": {
@@ -142,6 +160,15 @@
           },
           "description": "",
           "displayName": "TeamName",
+          "required": true,
+          "typeClasses": []
+        },
+        "teamSize": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TeamSize",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +196,7 @@
     },
     "initiate-survey-area": {
       "apiName": "initiate-survey-area",
-      "description": "Creates a new survey area record and sets status to pending for NTS or TS assessment.",
+      "description": "Creates a new survey area record and sets its initial survey phase to NTS.",
       "displayName": "Initiate Survey Area",
       "operations": [
         {
@@ -185,6 +212,15 @@
           "description": "",
           "displayName": "AreaCode",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -276,31 +312,58 @@
             }
           }
         },
-        "lastUpdated": {
+        "hazardLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HazardLevel",
+          "required": false,
+          "typeClasses": []
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastSurveyDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "LastSurveyDate",
           "required": false,
           "typeClasses": []
         },
-        "regionName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegionName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "surveyPhase": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SurveyPhase",
           "required": true,
-          "typeClasses": []
-        },
-        "surveyStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SurveyStatus",
-          "required": false,
           "typeClasses": []
         },
         "totalAreaHectares": {
@@ -336,7 +399,7 @@
     },
     "issue-land-release": {
       "apiName": "issue-land-release",
-      "description": "Records a formal land release decision following clearance completion under IMAS 07.11.",
+      "description": "Creates a land release decision record linking a survey area to a formal release outcome.",
       "displayName": "Issue Land Release",
       "operations": [
         {
@@ -345,22 +408,13 @@
         }
       ],
       "parameters": {
-        "approvedBy": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ApprovedBy",
+          "displayName": "CanonicalTargetId",
           "required": false,
-          "typeClasses": []
-        },
-        "areaReleasedHectares": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "AreaReleasedHectares",
-          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -461,21 +515,48 @@
             }
           }
         },
-        "releaseId": {
+        "isFinalized": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsFinalized",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReleaseId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "releaseDecisionCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReleaseDecisionCode",
           "required": true,
           "typeClasses": []
         },
-        "releaseMethod": {
+        "releasedAreaHectares": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ReleasedAreaHectares",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReleaseMethod",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -503,7 +584,7 @@
     },
     "launch-eore-campaign": {
       "apiName": "launch-eore-campaign",
-      "description": "Creates a new EORE campaign record linked to a survey area for risk education delivery.",
+      "description": "Initiates a new EORE campaign with start date, target population, and associated survey areas.",
       "displayName": "Launch EORE Campaign",
       "operations": [
         {
@@ -512,15 +593,6 @@
         }
       ],
       "parameters": {
-        "campaignId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CampaignId",
-          "required": true,
-          "typeClasses": []
-        },
         "campaignName": {
           "dataType": {
             "type": "string"
@@ -528,6 +600,15 @@
           "description": "",
           "displayName": "CampaignName",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -628,13 +709,40 @@
             }
           }
         },
+        "isOngoing": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsOngoing",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "startDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "StartDate",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "targetPopulationEstimate": {
@@ -670,7 +778,7 @@
     },
     "register-victim-referral": {
       "apiName": "register-victim-referral",
-      "description": "Logs a new victim assistance referral for an individual affected by explosive ordnance.",
+      "description": "Registers a new victim assistance referral with injury type and initial service status.",
       "displayName": "Register Victim Referral",
       "operations": [
         {
@@ -679,6 +787,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -777,6 +894,33 @@
           "required": true,
           "typeClasses": []
         },
+        "isResolved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsResolved",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "referralCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReferralCode",
+          "required": true,
+          "typeClasses": []
+        },
         "referralDate": {
           "dataType": {
             "type": "timestamp"
@@ -786,30 +930,21 @@
           "required": true,
           "typeClasses": []
         },
-        "referralId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReferralId",
-          "required": true,
-          "typeClasses": []
-        },
-        "referralStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReferralStatus",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "supportType": {
+        "serviceStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SupportType",
+          "displayName": "ServiceStatus",
           "required": false,
           "typeClasses": []
         },
@@ -837,7 +972,7 @@
     },
     "update-equipment-status": {
       "apiName": "update-equipment-status",
-      "description": "Updates the operational status of a detector, PPE, MDD, or mechanical equipment record.",
+      "description": "Updates the operational status and inspection date of a piece of demining equipment.",
       "displayName": "Update Equipment Status",
       "operations": [
         {
@@ -846,6 +981,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -944,21 +1088,30 @@
             }
           }
         },
-        "inventoryId": {
+        "isServiceable": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "InventoryId",
-          "required": true,
+          "displayName": "IsServiceable",
+          "required": false,
           "typeClasses": []
         },
-        "lastInspection": {
+        "lastInspectionDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastInspection",
+          "displayName": "LastInspectionDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -968,15 +1121,24 @@
           },
           "description": "",
           "displayName": "OperationalStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "quantity": {
+        "serialNumber": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Quantity",
+          "displayName": "SerialNumber",
           "required": true,
           "typeClasses": []
         },
@@ -1005,117 +1167,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-demining under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ClearanceTeam": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1124,27 +1278,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "surveyArea",
+          "apiName": "surveyAreas",
           "cardinality": "ONE",
-          "displayName": "surveyArea",
+          "displayName": "surveyAreas",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SurveyArea.survey-area-has-clearance-team.ClearanceTeam",
+          "linkTypeRid": "ri.SurveyArea.survey-area-assigned-to-team.ClearanceTeam",
           "objectTypeApiName": "SurveyArea",
           "status": "ACTIVE"
         },
         {
-          "apiName": "landReleaseRecords",
-          "cardinality": "MANY",
-          "displayName": "landReleaseRecords",
-          "linkTypeRid": "ri.ClearanceTeam.clearance-team-produces-land-release.LandReleaseRecord",
-          "objectTypeApiName": "LandReleaseRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "equipmentRecords",
-          "cardinality": "MANY",
-          "displayName": "equipmentRecords",
-          "linkTypeRid": "ri.ClearanceTeam.clearance-team-uses-equipment.EquipmentInventory",
+          "apiName": "operatingTeam",
+          "cardinality": "ONE",
+          "displayName": "operatingTeam",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.EquipmentInventory.equipment-assigned-to-team.ClearanceTeam",
           "objectTypeApiName": "EquipmentInventory",
           "status": "ACTIVE"
         }
@@ -1153,7 +1300,7 @@
         "aliases": [],
         "apiName": "ClearanceTeam",
         "datasources": [],
-        "description": "A deployed team of personnel conducting manual, dog, or mechanical clearance under IMAS 09.10.",
+        "description": "A deployed team of personnel authorized to conduct manual, dog, or mechanical clearance under IMAS 09.10.",
         "displayName": "Clearance Team",
         "icon": {
           "color": "#2D72D2",
@@ -1163,12 +1310,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ClearanceTeam.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "clearanceMethod": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClearanceMethod",
+            "rid": "ri.ClearanceTeam.clearanceMethod",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.ClearanceTeam.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deploymentDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeploymentDate",
+            "rid": "ri.ClearanceTeam.deploymentDate",
             "status": {
               "type": "active"
             },
@@ -1223,48 +1406,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isDeployed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.ClearanceTeam.isActive",
+            "displayName": "IsDeployed",
+            "rid": "ri.ClearanceTeam.isDeployed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "methodType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MethodType",
-            "rid": "ri.ClearanceTeam.methodType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ClearanceTeam.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "personnelCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "PersonnelCount",
-            "rid": "ri.ClearanceTeam.personnelCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "teamId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TeamId",
-            "rid": "ri.ClearanceTeam.teamId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ClearanceTeam.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1277,6 +1448,18 @@
             },
             "displayName": "TeamName",
             "rid": "ri.ClearanceTeam.teamName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "teamSize": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TeamSize",
+            "rid": "ri.ClearanceTeam.teamSize",
             "status": {
               "type": "active"
             },
@@ -1317,7 +1500,7 @@
     "EoreCampaign": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1326,12 +1509,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "surveyArea",
-          "cardinality": "ONE",
-          "displayName": "surveyArea",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SurveyArea.survey-area-informs-eore-campaign.EoreCampaign",
+          "apiName": "coveredAreas",
+          "cardinality": "MANY",
+          "displayName": "coveredAreas",
+          "linkTypeRid": "ri.EoreCampaign.eore-campaign-covers-survey-area.SurveyArea",
           "objectTypeApiName": "SurveyArea",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "originatingCampaign",
+          "cardinality": "ONE",
+          "displayName": "originatingCampaign",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.VictimAssistanceReferral.victim-referral-linked-to-campaign.EoreCampaign",
+          "objectTypeApiName": "VictimAssistanceReferral",
           "status": "ACTIVE"
         }
       ],
@@ -1339,7 +1530,7 @@
         "aliases": [],
         "apiName": "EoreCampaign",
         "datasources": [],
-        "description": "An Explosive Ordnance Risk Education campaign under IMAS 12.10 targeting at-risk communities.",
+        "description": "An Explosive Ordnance Risk Education campaign targeting communities in hazard-affected areas under IMAS 12.10.",
         "displayName": "EORE Campaign",
         "icon": {
           "color": "#2D72D2",
@@ -1349,24 +1540,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "campaignId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CampaignId",
-            "rid": "ri.EoreCampaign.campaignId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "campaignName": {
             "dataType": {
               "type": "string"
             },
             "displayName": "CampaignName",
             "rid": "ri.EoreCampaign.campaignName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EoreCampaign.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1445,6 +1636,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isOngoing": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsOngoing",
+            "rid": "ri.EoreCampaign.isOngoing",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EoreCampaign.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EoreCampaign.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "startDate": {
             "dataType": {
               "type": "timestamp"
@@ -1503,7 +1730,7 @@
     "EquipmentInventory": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1512,11 +1739,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "clearanceTeam",
-          "cardinality": "ONE",
-          "displayName": "clearanceTeam",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ClearanceTeam.clearance-team-uses-equipment.EquipmentInventory",
+          "apiName": "assignedEquipment",
+          "cardinality": "MANY",
+          "displayName": "assignedEquipment",
+          "linkTypeRid": "ri.EquipmentInventory.equipment-assigned-to-team.ClearanceTeam",
           "objectTypeApiName": "ClearanceTeam",
           "status": "ACTIVE"
         }
@@ -1525,7 +1751,7 @@
         "aliases": [],
         "apiName": "EquipmentInventory",
         "datasources": [],
-        "description": "An inventory record for detectors, PPE, mine detection dogs, or mechanical clearance equipment.",
+        "description": "An inventory record tracking demining equipment such as detectors, PPE, MDDs, and flails.",
         "displayName": "Equipment Inventory",
         "icon": {
           "color": "#2D72D2",
@@ -1535,6 +1761,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EquipmentInventory.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1607,24 +1845,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inventoryId": {
+          "isServiceable": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "InventoryId",
-            "rid": "ri.EquipmentInventory.inventoryId",
+            "displayName": "IsServiceable",
+            "rid": "ri.EquipmentInventory.isServiceable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastInspection": {
+          "lastInspectionDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastInspection",
-            "rid": "ri.EquipmentInventory.lastInspection",
+            "displayName": "LastInspectionDate",
+            "rid": "ri.EquipmentInventory.lastInspectionDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EquipmentInventory.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1643,12 +1893,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "quantity": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "Quantity",
-            "rid": "ri.EquipmentInventory.quantity",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EquipmentInventory.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "serialNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SerialNumber",
+            "rid": "ri.EquipmentInventory.serialNumber",
             "status": {
               "type": "active"
             },
@@ -1689,7 +1951,7 @@
     "LandReleaseRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1698,20 +1960,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "clearanceTeam",
-          "cardinality": "ONE",
-          "displayName": "clearanceTeam",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ClearanceTeam.clearance-team-produces-land-release.LandReleaseRecord",
-          "objectTypeApiName": "ClearanceTeam",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "victimAssistanceReferrals",
+          "apiName": "releaseRecords",
           "cardinality": "MANY",
-          "displayName": "victimAssistanceReferrals",
-          "linkTypeRid": "ri.LandReleaseRecord.land-release-triggers-victim-assistance.VictimAssistanceReferral",
-          "objectTypeApiName": "VictimAssistanceReferral",
+          "displayName": "releaseRecords",
+          "linkTypeRid": "ri.LandReleaseRecord.land-release-from-survey-area.SurveyArea",
+          "objectTypeApiName": "SurveyArea",
           "status": "ACTIVE"
         }
       ],
@@ -1719,7 +1972,7 @@
         "aliases": [],
         "apiName": "LandReleaseRecord",
         "datasources": [],
-        "description": "A formal decision record documenting land release under IMAS 07.11, including area cleared, destroyed, or released.",
+        "description": "A formal decision record documenting the release of an area from suspected explosive hazard under IMAS 07.11.",
         "displayName": "Land Release Record",
         "icon": {
           "color": "#2D72D2",
@@ -1729,24 +1982,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "approvedBy": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ApprovedBy",
-            "rid": "ri.LandReleaseRecord.approvedBy",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "areaReleasedHectares": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "AreaReleasedHectares",
-            "rid": "ri.LandReleaseRecord.areaReleasedHectares",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LandReleaseRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1825,24 +2066,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "releaseId": {
+          "isFinalized": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "ReleaseId",
-            "rid": "ri.LandReleaseRecord.releaseId",
+            "displayName": "IsFinalized",
+            "rid": "ri.LandReleaseRecord.isFinalized",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "releaseMethod": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReleaseMethod",
-            "rid": "ri.LandReleaseRecord.releaseMethod",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LandReleaseRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "releaseDecisionCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReleaseDecisionCode",
+            "rid": "ri.LandReleaseRecord.releaseDecisionCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "releasedAreaHectares": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ReleasedAreaHectares",
+            "rid": "ri.LandReleaseRecord.releasedAreaHectares",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LandReleaseRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1883,7 +2160,7 @@
     "SurveyArea": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1892,19 +2169,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "clearanceTeams",
+          "apiName": "assignedTeams",
           "cardinality": "MANY",
-          "displayName": "clearanceTeams",
-          "linkTypeRid": "ri.SurveyArea.survey-area-has-clearance-team.ClearanceTeam",
+          "displayName": "assignedTeams",
+          "linkTypeRid": "ri.SurveyArea.survey-area-assigned-to-team.ClearanceTeam",
           "objectTypeApiName": "ClearanceTeam",
           "status": "ACTIVE"
         },
         {
-          "apiName": "eoreCampaigns",
-          "cardinality": "MANY",
-          "displayName": "eoreCampaigns",
-          "linkTypeRid": "ri.SurveyArea.survey-area-informs-eore-campaign.EoreCampaign",
+          "apiName": "sourceSurveyArea",
+          "cardinality": "ONE",
+          "displayName": "sourceSurveyArea",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.LandReleaseRecord.land-release-from-survey-area.SurveyArea",
+          "objectTypeApiName": "LandReleaseRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sourceCampaign",
+          "cardinality": "ONE",
+          "displayName": "sourceCampaign",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.EoreCampaign.eore-campaign-covers-survey-area.SurveyArea",
           "objectTypeApiName": "EoreCampaign",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.demining-hma-to-repository-anchor.SurveyArea",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.demining-hma-to-canonical-parent.SurveyArea",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1912,7 +2217,7 @@
         "aliases": [],
         "apiName": "SurveyArea",
         "datasources": [],
-        "description": "A geographic area designated for non-technical or technical survey under IMAS 08.10/08.20.",
+        "description": "A geographically bounded area designated for non-technical or technical survey under IMAS 08.10/08.20.",
         "displayName": "Survey Area",
         "icon": {
           "color": "#2D72D2",
@@ -1928,6 +2233,18 @@
             },
             "displayName": "AreaCode",
             "rid": "ri.SurveyArea.areaCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SurveyArea.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1994,36 +2311,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "hazardLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HazardLevel",
+            "rid": "ri.SurveyArea.hazardLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.SurveyArea.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastSurveyDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.SurveyArea.lastUpdated",
+            "displayName": "LastSurveyDate",
+            "rid": "ri.SurveyArea.lastSurveyDate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regionName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegionName",
-            "rid": "ri.SurveyArea.regionName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SurveyArea.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "surveyStatus": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SurveyStatus",
-            "rid": "ri.SurveyArea.surveyStatus",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SurveyArea.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "surveyPhase": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SurveyPhase",
+            "rid": "ri.SurveyArea.surveyPhase",
             "status": {
               "type": "active"
             },
@@ -2076,7 +2429,7 @@
     "VictimAssistanceReferral": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2085,12 +2438,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "landReleaseRecord",
-          "cardinality": "ONE",
-          "displayName": "landReleaseRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.LandReleaseRecord.land-release-triggers-victim-assistance.VictimAssistanceReferral",
-          "objectTypeApiName": "LandReleaseRecord",
+          "apiName": "relatedReferrals",
+          "cardinality": "MANY",
+          "displayName": "relatedReferrals",
+          "linkTypeRid": "ri.VictimAssistanceReferral.victim-referral-linked-to-campaign.EoreCampaign",
+          "objectTypeApiName": "EoreCampaign",
           "status": "ACTIVE"
         }
       ],
@@ -2098,7 +2450,7 @@
         "aliases": [],
         "apiName": "VictimAssistanceReferral",
         "datasources": [],
-        "description": "A referral record for an individual affected by explosive ordnance, linking to medical, rehabilitation, or socio-economic support.",
+        "description": "A referral record for an individual affected by explosive ordnance, routed to medical, psychosocial, or rehabilitation services.",
         "displayName": "Victim Assistance Referral",
         "icon": {
           "color": "#2D72D2",
@@ -2108,6 +2460,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VictimAssistanceReferral.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2180,6 +2544,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isResolved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsResolved",
+            "rid": "ri.VictimAssistanceReferral.isResolved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VictimAssistanceReferral.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "referralCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReferralCode",
+            "rid": "ri.VictimAssistanceReferral.referralCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "referralDate": {
             "dataType": {
               "type": "timestamp"
@@ -2192,36 +2592,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "referralId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReferralId",
-            "rid": "ri.VictimAssistanceReferral.referralId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VictimAssistanceReferral.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "referralStatus": {
+          "serviceStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReferralStatus",
-            "rid": "ri.VictimAssistanceReferral.referralStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "supportType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SupportType",
-            "rid": "ri.VictimAssistanceReferral.supportType",
+            "displayName": "ServiceStatus",
+            "rid": "ri.VictimAssistanceReferral.serviceStatus",
             "status": {
               "type": "active"
             },
@@ -2258,54 +2646,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "deminingHmaGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "deminingHmaGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.demining-hma-to-repository-anchor.SurveyArea",
+          "objectTypeApiName": "SurveyArea",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "deminingHmaDomainItems",
+          "cardinality": "MANY",
+          "displayName": "deminingHmaDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.demining-hma-to-canonical-parent.SurveyArea",
+          "objectTypeApiName": "SurveyArea",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiDemining",
-    "description": "IMAS-conformant ontology for non-technical survey, technical survey, clearance, land release, EORE, and victim assistance operations in humanitarian mine action.",
+    "description": "IMAS-conformant ontology for non-technical survey, technical survey, clearance, land release, EORE, and victim assistance in humanitarian demining operations.",
     "displayName": "Humanitarian Mine Action Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-demining-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

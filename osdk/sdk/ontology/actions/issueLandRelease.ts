@@ -11,17 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace issueLandRelease {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    approvedBy: {
-      displayName: 'ApprovedBy';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
-    };
-    areaReleasedHectares: {
-      displayName: 'AreaReleasedHectares';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -59,14 +53,32 @@ export namespace issueLandRelease {
       nullable: false;
       type: 'string';
     };
-    releaseId: {
-      displayName: 'ReleaseId';
+    isFinalized: {
+      displayName: 'IsFinalized';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    releasedAreaHectares: {
+      displayName: 'ReleasedAreaHectares';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    releaseDecisionCode: {
+      displayName: 'ReleaseDecisionCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    releaseMethod: {
-      displayName: 'ReleaseMethod';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,12 +98,10 @@ export namespace issueLandRelease {
   };
 
   /**
-   * Records a formal land release decision following clearance completion under IMAS 07.11.
+   * Creates a land release decision record linking a survey area to a formal release outcome.
    */
   export interface Params {
-    readonly approvedBy?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly areaReleasedHectares: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,9 +115,15 @@ export namespace issueLandRelease {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly releaseId: ActionParam.PrimitiveType<'string'>;
+    readonly isFinalized?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly releaseMethod?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly releasedAreaHectares: ActionParam.PrimitiveType<'double'>;
+
+    readonly releaseDecisionCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace issueLandRelease {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a formal land release decision following clearance completion under IMAS 07.11.
+     * Creates a land release decision record linking a survey area to a formal release outcome.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: issueLandRelease.Params,
@@ -132,29 +148,31 @@ export namespace issueLandRelease {
 }
 
 /**
- * Records a formal land release decision following clearance completion under IMAS 07.11.
+ * Creates a land release decision record linking a survey area to a formal release outcome.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [approvedBy]
- * @param {ActionParam.PrimitiveType<"double">} areaReleasedHectares
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} decisionDate
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} releaseId
- * @param {ActionParam.PrimitiveType<"string">} [releaseMethod]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isFinalized]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} releasedAreaHectares
+ * @param {ActionParam.PrimitiveType<"string">} releaseDecisionCode
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface issueLandRelease extends ActionDefinition<issueLandRelease.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'issueLandRelease';
-    description: 'Records a formal land release decision following clearance completion under IMAS 07.11.';
+    description: 'Creates a land release decision record linking a survey area to a formal release outcome.';
     displayName: 'Issue Land Release';
     modifiedEntities: {
       LandReleaseRecord: {

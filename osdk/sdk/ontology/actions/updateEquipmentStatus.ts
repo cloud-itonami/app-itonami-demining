@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateEquipmentStatus {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,29 +53,41 @@ export namespace updateEquipmentStatus {
       nullable: false;
       type: 'string';
     };
-    inventoryId: {
-      displayName: 'InventoryId';
+    isServiceable: {
+      displayName: 'IsServiceable';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'boolean';
     };
-    lastInspection: {
-      displayName: 'LastInspection';
+    lastInspectionDate: {
+      displayName: 'LastInspectionDate';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    operationalStatus: {
-      displayName: 'OperationalStatus';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    quantity: {
-      displayName: 'Quantity';
+    operationalStatus: {
+      displayName: 'OperationalStatus';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    serialNumber: {
+      displayName: 'SerialNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +104,11 @@ export namespace updateEquipmentStatus {
   };
 
   /**
-   * Updates the operational status of a detector, PPE, MDD, or mechanical equipment record.
+   * Updates the operational status and inspection date of a piece of demining equipment.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -101,13 +121,17 @@ export namespace updateEquipmentStatus {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly inventoryId: ActionParam.PrimitiveType<'string'>;
+    readonly isServiceable?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastInspection?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastInspectionDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly operationalStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly quantity: ActionParam.PrimitiveType<'integer'>;
+    readonly operationalStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly serialNumber: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace updateEquipmentStatus {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the operational status of a detector, PPE, MDD, or mechanical equipment record.
+     * Updates the operational status and inspection date of a piece of demining equipment.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateEquipmentStatus.Params,
@@ -132,29 +156,32 @@ export namespace updateEquipmentStatus {
 }
 
 /**
- * Updates the operational status of a detector, PPE, MDD, or mechanical equipment record.
+ * Updates the operational status and inspection date of a piece of demining equipment.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} equipmentType
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} inventoryId
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastInspection]
- * @param {ActionParam.PrimitiveType<"string">} [operationalStatus]
- * @param {ActionParam.PrimitiveType<"integer">} quantity
+ * @param {ActionParam.PrimitiveType<"boolean">} [isServiceable]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastInspectionDate]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} operationalStatus
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} serialNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface updateEquipmentStatus extends ActionDefinition<updateEquipmentStatus.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateEquipmentStatus';
-    description: 'Updates the operational status of a detector, PPE, MDD, or mechanical equipment record.';
+    description: 'Updates the operational status and inspection date of a piece of demining equipment.';
     displayName: 'Update Equipment Status';
     modifiedEntities: {
       EquipmentInventory: {

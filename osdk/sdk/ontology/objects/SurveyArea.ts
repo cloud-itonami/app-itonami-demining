@@ -2,7 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ClearanceTeam } from './ClearanceTeam.js';
+import type { LandReleaseRecord } from './LandReleaseRecord.js';
 import type { EoreCampaign } from './EoreCampaign.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,21 +22,28 @@ import type {
 export namespace SurveyArea {
   export type PropertyKeys =
     | 'areaCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastUpdated'
-    | 'regionName'
-    | 'surveyStatus'
+    | 'hazardLevel'
+    | 'isActive'
+    | 'lastSurveyDate'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'surveyPhase'
     | 'totalAreaHectares'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly clearanceTeams: ClearanceTeam.ObjectSet;
-    readonly eoreCampaigns: EoreCampaign.ObjectSet;
+    readonly assignedTeams: ClearanceTeam.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sourceCampaign: $SingleLinkAccessor<EoreCampaign>;
+    readonly sourceSurveyArea: $SingleLinkAccessor<LandReleaseRecord>;
   }
 
   export interface Props {
@@ -43,6 +53,12 @@ export namespace SurveyArea {
      *   display name: 'AreaCode'
      */
     readonly areaCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,21 +92,39 @@ export namespace SurveyArea {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'HazardLevel'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly hazardLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionName'
+     *   display name: 'IsActive'
      */
-    readonly regionName: $PropType['string'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SurveyStatus'
+     *   display name: 'LastSurveyDate'
      */
-    readonly surveyStatus: $PropType['string'] | undefined;
+    readonly lastSurveyDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SurveyPhase'
+     */
+    readonly surveyPhase: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +173,7 @@ export interface SurveyArea extends $ObjectTypeDefinition {
     strictProps: SurveyArea.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SurveyArea';
-    description: 'A geographic area designated for non-technical or technical survey under IMAS 08.10/08.20.';
+    description: 'A geographically bounded area designated for non-technical or technical survey under IMAS 08.10/08.20.';
     displayName: 'Survey Area';
     icon: {
       type: 'blueprint';
@@ -148,14 +182,17 @@ export interface SurveyArea extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      clearanceTeams: $ObjectMetadata.Link<ClearanceTeam, true>;
-      eoreCampaigns: $ObjectMetadata.Link<EoreCampaign, true>;
+      assignedTeams: $ObjectMetadata.Link<ClearanceTeam, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sourceCampaign: $ObjectMetadata.Link<EoreCampaign, false>;
+      sourceSurveyArea: $ObjectMetadata.Link<LandReleaseRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,6 +204,12 @@ export interface SurveyArea extends $ObjectTypeDefinition {
        *   display name: 'AreaCode'
        */
       areaCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,21 +243,39 @@ export interface SurveyArea extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'HazardLevel'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      hazardLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionName'
+       *   display name: 'IsActive'
        */
-      regionName: $PropertyDef<'string', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SurveyStatus'
+       *   display name: 'LastSurveyDate'
        */
-      surveyStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      lastSurveyDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SurveyPhase'
+       */
+      surveyPhase: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
